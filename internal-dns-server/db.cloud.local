@@ -1,0 +1,31 @@
+$TTL 1H
+@   IN SOA ns.cloud.local. admin.cloud.local. (
+            2025101801 ; serial
+            1H         ; refresh
+            15M        ; retry
+            1W         ; expire
+            1H )       ; minimum
+
+    IN NS  ns.cloud.local.
+
+; ── Name servers ────────────────────────────────────────────
+ns                          IN A  127.0.0.1
+
+; ── Core 9 servers ──────────────────────────────────────────A
+web-frontend-server         IN A  10.10.10.10
+application-backend-server  IN A  10.10.10.20
+relational-database-server  IN A  10.10.10.30
+authentication-identity-server IN A 10.10.10.40
+object-storage-server       IN A  10.10.10.50
+internal-dns-server         IN A  10.10.10.60
+monitoring-prometheus-server IN A 10.10.10.70
+monitoring-grafana-dashboard-server IN A 10.10.10.80
+api-gateway-proxy-server    IN A  10.10.10.90
+
+; ── Extension 6: Aliases ────────────────────────────────────
+app-backend                 IN A  10.10.10.20
+minio                       IN A  10.10.10.50
+keycloak                    IN A  10.10.10.40
+prometheus                  IN A  10.10.10.70
+grafana                     IN A  10.10.10.80
+proxy                       IN A  10.10.10.90

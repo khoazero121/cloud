@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyMiniCloud — Home (Server 2)</title>
+  <style>
+    :root {
+      --bg:      #080f1a;
+      --surface: #0d1b2e;
+      --card:    #112240;
+      --border:  #1e3a5f;
+      --accent:  #00b4d8;
+      --accent2: #90e0ef;
+      --text:    #cad3e0;
+      --muted:   #6b7fa3;
+      --green:   #2dd4bf;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+
+    /* ── NAV ── */
+    nav { background:rgba(8,15,26,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border);
+          position:sticky; top:0; z-index:100; padding:0 40px; display:flex; align-items:center; justify-content:space-between; height:58px; }
+    .logo { font-size:1.3rem; font-weight:700; color:#fff; display:flex; align-items:center; gap:8px; }
+    .logo span { color:var(--accent); }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:28px; font-size:.9rem; transition:color .2s; }
+    .nav-links a:hover, .nav-links a.active { color:var(--accent); }
+
+    /* ── HERO ── */
+    .hero { text-align:center; padding:90px 20px 70px; background:radial-gradient(ellipse 80% 60% at 50% -10%, #0a2a4a, transparent); position:relative; overflow:hidden; }
+    .hero::before { content:''; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300b4d8' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+    .badge { display:inline-block; background:rgba(0,180,216,.1); border:1px solid rgba(0,180,216,.3); color:var(--accent); padding:4px 14px; border-radius:20px; font-size:.8rem; margin-bottom:18px; }
+    .hero h1 { font-size:clamp(2rem,5vw,3.4rem); color:#fff; font-weight:800; margin-bottom:18px; }
+    .hero h1 em { color:var(--accent); font-style:normal; }
+    .hero p { color:var(--muted); font-size:1.1rem; max-width:580px; margin:0 auto 36px; }
+    .btn { display:inline-block; background:var(--accent); color:#000; padding:12px 30px; border-radius:7px; text-decoration:none; font-weight:700; font-size:.95rem; transition:opacity .2s; margin:0 6px; }
+    .btn:hover { opacity:.85; }
+    .btn-outline { background:transparent; border:2px solid var(--accent); color:var(--accent); }
+
+    /* ── STATS ── */
+    .stats { display:flex; justify-content:center; gap:48px; padding:40px; flex-wrap:wrap; border-bottom:1px solid var(--border); }
+    .stat { text-align:center; }
+    .stat .num { font-size:2.4rem; font-weight:800; color:var(--accent); }
+    .stat .lbl { font-size:.85rem; color:var(--muted); }
+
+    /* ── SECTIONS ── */
+    section { padding:64px 40px; }
+    .section-title { text-align:center; font-size:1.7rem; color:#fff; margin-bottom:8px; }
+    .section-sub { text-align:center; color:var(--muted); margin-bottom:44px; }
+
+    /* ── BLOG CARDS ── */
+    .blog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; max-width:960px; margin:0 auto; }
+    .blog-card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; transition:transform .25s,border-color .25s; }
+    .blog-card:hover { transform:translateY(-6px); border-color:var(--accent); }
+    .card-thumb { height:160px; display:flex; align-items:center; justify-content:center; font-size:4rem; }
+    .t1 { background:linear-gradient(135deg,#0d2137,#0a3a5a); }
+    .t2 { background:linear-gradient(135deg,#1a0d37,#2d1b6e); }
+    .t3 { background:linear-gradient(135deg,#0d2b1a,#0b4d2a); }
+    .card-body { padding:20px; }
+    .card-body .tag { font-size:.72rem; background:rgba(0,180,216,.15); color:var(--accent); padding:2px 10px; border-radius:12px; margin-bottom:10px; display:inline-block; }
+    .card-body h3 { color:#fff; font-size:1rem; margin-bottom:8px; }
+    .card-body p { color:var(--muted); font-size:.87rem; margin-bottom:14px; }
+    .card-body a { color:var(--accent); text-decoration:none; font-size:.87rem; font-weight:600; }
+
+    /* ── SERVER GRID ── */
+    .srv-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; max-width:1000px; margin:0 auto; }
+    .srv-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; transition:border-color .2s; }
+    .srv-card:hover { border-color:var(--accent); }
+    .srv-icon { font-size:1.8rem; margin-bottom:8px; }
+    .srv-card h4 { color:#fff; font-size:.92rem; margin-bottom:4px; }
+    .srv-card span { color:var(--muted); font-size:.78rem; }
+    .srv-port { margin-top:8px; font-size:.72rem; background:rgba(0,180,216,.1); color:var(--accent); padding:2px 8px; border-radius:4px; display:inline-block; }
+
+    /* ── API TABLE ── */
+    .api-table { width:100%; max-width:820px; margin:0 auto; border-collapse:collapse; }
+    .api-table th { background:var(--border); color:var(--accent); padding:12px 16px; text-align:left; font-size:.85rem; }
+    .api-table td { padding:11px 16px; border-bottom:1px solid var(--border); font-size:.88rem; }
+    .api-table td:first-child { font-family:monospace; color:var(--green); }
+    .api-table tr:hover td { background:var(--card); }
+
+    footer { background:var(--surface); border-top:1px solid var(--border); text-align:center; padding:30px; color:var(--muted); font-size:.85rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">☁️ My<span>Mini</span>Cloud</div>
+  <div class="nav-links">
+    <a href="/" class="active">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/api/hello" target="_blank">API</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge" style="background:rgba(45,212,191,.15);border-color:rgba(45,212,191,.4);color:#2dd4bf;">⚡ Load Balanced — Server Node 2</div>
+  <h1>⚡ Node 2 — <em>MiniCloud</em><br>mô phỏng thực tế</h1>
+  <p>9 microservice chạy trong Docker containers, kết nối qua cloud-net, mô phỏng hạ tầng của AWS · Azure · GCP.</p>
+  <a href="/blog/" class="btn">Đọc Blog</a>
+  <a href="#servers" class="btn btn-outline">Xem hệ thống</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="num">9</div><div class="lbl">Containers</div></div>
+  <div class="stat"><div class="num">1</div><div class="lbl">Docker Network</div></div>
+  <div class="stat"><div class="num">100%</div><div class="lbl">Compose</div></div>
+  <div class="stat"><div class="num">∞</div><div class="lbl">Scalable</div></div>
+</div>
+
+<section>
+  <div class="section-title">📝 Bài viết mới nhất</div>
+  <div class="section-sub">Kiến thức về Cloud, Docker và DevOps</div>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="card-thumb t1">🐳</div>
+      <div class="card-body">
+        <span class="tag">Docker</span>
+        <h3>Docker & Containers — Nền Tảng Cloud Hiện Đại</h3>
+        <p>Khám phá containerization, Docker Engine và cách ứng dụng được đóng gói, triển khai nhất quán.</p>
+        <a href="/blog/blog1.html">Đọc bài viết →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="card-thumb t2">☁️</div>
+      <div class="card-body">
+        <span class="tag">Cloud Computing</span>
+        <h3>Cloud Computing — Từ IaaS đến SaaS</h3>
+        <p>Phân tích các mô hình dịch vụ đám mây và cách doanh nghiệp đang dịch chuyển lên cloud.</p>
+        <a href="/blog/blog2.html">Đọc bài viết →</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="card-thumb t3">📊</div>
+      <div class="card-body">
+        <span class="tag">Monitoring</span>
+        <h3>Monitoring & Logging — Giám Sát Hiệu Quả</h3>
+        <p>Prometheus, Grafana và stack giám sát hiện đại giúp hệ thống luôn ổn định.</p>
+        <a href="/blog/blog3.html">Đọc bài viết →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servers" style="background:var(--surface)">
+  <div class="section-title">🖥️ 9 Servers trong hệ thống</div>
+  <div class="section-sub">Mỗi service chạy trong container độc lập, kết nối qua mạng cloud-net</div>
+  <div class="srv-grid">
+    <div class="srv-card"><div class="srv-icon">🌐</div><h4>Web Frontend</h4><span>Nginx static hosting</span><div class="srv-port">:8080</div></div>
+    <div class="srv-card"><div class="srv-icon">⚙️</div><h4>App Backend</h4><span>Flask REST API</span><div class="srv-port">:8085</div></div>
+    <div class="srv-card"><div class="srv-icon">🗄️</div><h4>Database</h4><span>MariaDB 11</span><div class="srv-port">:3306</div></div>
+    <div class="srv-card"><div class="srv-icon">🔐</div><h4>Auth Server</h4><span>Keycloak OIDC</span><div class="srv-port">:8081</div></div>
+    <div class="srv-card"><div class="srv-icon">📦</div><h4>Object Storage</h4><span>MinIO S3-compatible</span><div class="srv-port">:9001</div></div>
+    <div class="srv-card"><div class="srv-icon">🔍</div><h4>DNS Server</h4><span>Bind9 Internal DNS</span><div class="srv-port">:1053</div></div>
+    <div class="srv-card"><div class="srv-icon">📈</div><h4>Prometheus</h4><span>Metrics collection</span><div class="srv-port">:9090</div></div>
+    <div class="srv-card"><div class="srv-icon">📉</div><h4>Grafana</h4><span>Dashboard & Viz</span><div class="srv-port">:3000</div></div>
+    <div class="srv-card"><div class="srv-icon">🔀</div><h4>Reverse Proxy</h4><span>Nginx API Gateway</span><div class="srv-port">:80</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">🛠️ API Endpoints</div>
+  <div class="section-sub">Tất cả các route có thể truy cập qua Reverse Proxy</div>
+  <table class="api-table">
+    <tr><th>Endpoint</th><th>Mô tả</th><th>Server</th></tr>
+    <tr><td>GET /</td><td>Trang chủ web tĩnh</td><td>web-frontend-server</td></tr>
+    <tr><td>GET /blog/</td><td>Danh sách blog</td><td>web-frontend-server</td></tr>
+    <tr><td>GET /api/hello</td><td>Health check API</td><td>application-backend-server</td></tr>
+    <tr><td>GET /api/student</td><td>Danh sách sinh viên (JSON)</td><td>application-backend-server</td></tr>
+    <tr><td>GET /api/students-db</td><td>Sinh viên từ MariaDB</td><td>application-backend-server</td></tr>
+    <tr><td>GET /student/</td><td>Route mở rộng proxy</td><td>api-gateway-proxy-server</td></tr>
+    <tr><td>GET /auth/</td><td>Keycloak login page</td><td>authentication-identity-server</td></tr>
+  </table>
+</section>
+
+<footer>
+  <p>© 2025 <strong>MyMiniCloud</strong> — Xây dựng với Docker Compose · 9 containers · 1 network</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Computing — MyMiniCloud Blog</title>
+  <style>
+    :root { --bg:#080f1a; --surface:#0d1b2e; --card:#112240; --border:#1e3a5f; --accent:#00b4d8; --text:#cad3e0; --muted:#6b7fa3; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    nav { background:rgba(8,15,26,.95); border-bottom:1px solid var(--border); padding:0 40px; display:flex; align-items:center; justify-content:space-between; height:58px; position:sticky; top:0; }
+    .logo { font-size:1.3rem; font-weight:700; color:#fff; } .logo span { color:var(--accent); }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:28px; font-size:.9rem; }
+    .nav-links a:hover { color:var(--accent); }
+    .cover { background:linear-gradient(135deg,#1a0d37,#2d1b6e); height:220px; display:flex; align-items:center; justify-content:center; font-size:6rem; }
+    .article { max-width:760px; margin:0 auto; padding:50px 24px; }
+    .tag { font-size:.75rem; background:rgba(0,180,216,.15); color:var(--accent); padding:3px 12px; border-radius:12px; }
+    h1 { font-size:2rem; color:#fff; margin:18px 0 10px; line-height:1.3; }
+    .meta { color:var(--muted); font-size:.85rem; margin-bottom:36px; }
+    h2 { color:var(--accent); font-size:1.15rem; margin:32px 0 12px; }
+    p { line-height:1.8; margin-bottom:14px; }
+    .compare { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin:24px 0; }
+    .comp-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; text-align:center; }
+    .comp-card .icon { font-size:2rem; margin-bottom:8px; }
+    .comp-card h3 { color:#fff; font-size:.95rem; margin-bottom:6px; }
+    .comp-card p { color:var(--muted); font-size:.8rem; margin:0; }
+    .back { display:inline-flex; align-items:center; gap:6px; color:var(--accent); text-decoration:none; margin-top:36px; font-weight:600; }
+    footer { text-align:center; padding:30px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); margin-top:50px; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">☁️ My<span>Mini</span>Cloud</div>
+  <div class="nav-links"><a href="/">Home</a><a href="/blog/">Blog</a></div>
+</nav>
+<div class="cover">☁️</div>
+<div class="article">
+  <span class="tag">Cloud Computing</span>
+  <h1>Cloud Computing — Từ IaaS đến SaaS</h1>
+  <p class="meta">📅 18/10/2025 · ⏱ 6 phút đọc · ✍️ MyMiniCloud Team</p>
+
+  <h2>1. Cloud Computing là gì?</h2>
+  <p>Cloud Computing (điện toán đám mây) là mô hình cung cấp tài nguyên CNTT — máy chủ, lưu trữ, mạng, phần mềm — qua internet theo mô hình pay-as-you-go. Thay vì mua phần cứng, doanh nghiệp thuê tài nguyên từ nhà cung cấp như AWS, Azure, hay GCP.</p>
+
+  <h2>2. Ba mô hình dịch vụ chính</h2>
+  <div class="compare">
+    <div class="comp-card"><div class="icon">🏗️</div><h3>IaaS</h3><p>Infrastructure as a Service. VD: EC2, Azure VMs — bạn quản lý OS trở lên.</p></div>
+    <div class="comp-card"><div class="icon">🛠️</div><h3>PaaS</h3><p>Platform as a Service. VD: Heroku, App Engine — chỉ cần viết code.</p></div>
+    <div class="comp-card"><div class="icon">📱</div><h3>SaaS</h3><p>Software as a Service. VD: Gmail, Salesforce — dùng ngay không cần setup.</p></div>
+  </div>
+
+  <h2>3. Hệ thống MyMiniCloud mô phỏng điều gì?</h2>
+  <p>Dự án này mô phỏng hạ tầng IaaS thu nhỏ: mỗi container đóng vai một "máy chủ ảo" với vai trò riêng biệt. Nginx giống Elastic Load Balancer, MariaDB giống RDS, MinIO giống S3, Keycloak giống AWS Cognito, Prometheus/Grafana giống CloudWatch.</p>
+
+  <h2>4. Lợi ích của Cloud</h2>
+  <p>Scalability (mở rộng linh hoạt), Cost-efficiency (trả theo dùng), High Availability (độ sẵn sàng cao), và Global Reach (triển khai toàn cầu) là bốn lý do chính khiến cloud trở thành lựa chọn mặc định của mọi startup và doanh nghiệp hiện đại.</p>
+
+  <a class="back" href="/blog/">← Quay lại Blog</a>
+</div>
+<footer>© 2025 MyMiniCloud</footer>
+</body>
+</html>

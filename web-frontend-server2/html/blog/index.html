@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyMiniCloud — Blog</title>
+  <style>
+    :root { --bg:#080f1a; --surface:#0d1b2e; --card:#112240; --border:#1e3a5f; --accent:#00b4d8; --text:#cad3e0; --muted:#6b7fa3; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    nav { background:rgba(8,15,26,.95); border-bottom:1px solid var(--border); padding:0 40px; display:flex; align-items:center; justify-content:space-between; height:58px; position:sticky; top:0; z-index:100; }
+    .logo { font-size:1.3rem; font-weight:700; color:#fff; }
+    .logo span { color:var(--accent); }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:28px; font-size:.9rem; }
+    .nav-links a:hover, .nav-links a.active { color:var(--accent); }
+
+    .hero { background:linear-gradient(135deg,var(--surface),var(--bg)); padding:60px 40px; text-align:center; border-bottom:1px solid var(--border); }
+    .hero h1 { font-size:2.2rem; color:#fff; margin-bottom:10px; }
+    .hero p { color:var(--muted); }
+
+    .container { max-width:900px; margin:0 auto; padding:50px 20px; }
+
+    .post { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:28px; display:grid; grid-template-columns:80px 1fr; gap:24px; align-items:center; margin-bottom:22px; transition:border-color .25s,transform .25s; }
+    .post:hover { border-color:var(--accent); transform:translateX(4px); }
+    .post-icon { width:80px; height:80px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:2.5rem; }
+    .i1 { background:linear-gradient(135deg,#0d2137,#0a3a5a); }
+    .i2 { background:linear-gradient(135deg,#1a0d37,#2d1b6e); }
+    .i3 { background:linear-gradient(135deg,#0d2b1a,#0b4d2a); }
+    .tag { font-size:.72rem; background:rgba(0,180,216,.15); color:var(--accent); padding:2px 10px; border-radius:12px; margin-bottom:8px; display:inline-block; }
+    .post h3 { color:#fff; font-size:1.05rem; margin-bottom:7px; }
+    .post p { color:var(--muted); font-size:.88rem; margin-bottom:12px; }
+    .post a.read { color:var(--accent); text-decoration:none; font-weight:600; font-size:.88rem; }
+
+    .back { display:inline-flex; align-items:center; gap:6px; color:var(--accent); text-decoration:none; margin-top:10px; font-size:.9rem; }
+    footer { text-align:center; padding:30px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); margin-top:40px; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">☁️ My<span>Mini</span>Cloud</div>
+  <div class="nav-links"><a href="/">Home</a><a href="/blog/" class="active">Blog</a></div>
+</nav>
+
+<div class="hero">
+  <h1>📝 Blog MyMiniCloud</h1>
+  <p>Kiến thức về Cloud Computing, Docker và DevOps</p>
+</div>
+
+<div class="container">
+  <div class="post">
+    <div class="post-icon i1">🐳</div>
+    <div>
+      <span class="tag">Docker</span>
+      <h3>Docker & Containers — Nền Tảng Cloud Hiện Đại</h3>
+      <p>Khám phá containerization, Docker Engine và cách ứng dụng được đóng gói để triển khai nhất quán mọi môi trường.</p>
+      <a href="/blog/blog1.html" class="read">Đọc bài viết →</a>
+    </div>
+  </div>
+  <div class="post">
+    <div class="post-icon i2">☁️</div>
+    <div>
+      <span class="tag">Cloud Computing</span>
+      <h3>Cloud Computing — Từ IaaS đến SaaS</h3>
+      <p>Phân tích các mô hình dịch vụ đám mây, so sánh AWS/Azure/GCP và cách doanh nghiệp chuyển đổi số lên cloud.</p>
+      <a href="/blog/blog2.html" class="read">Đọc bài viết →</a>
+    </div>
+  </div>
+  <div class="post">
+    <div class="post-icon i3">📊</div>
+    <div>
+      <span class="tag">Monitoring</span>
+      <h3>Monitoring & Logging — Giám Sát Hệ Thống Hiệu Quả</h3>
+      <p>Prometheus, Grafana và Loki — bộ ba stack giám sát mã nguồn mở giúp hệ thống luôn vận hành ổn định.</p>
+      <a href="/blog/blog3.html" class="read">Đọc bài viết →</a>
+    </div>
+  </div>
+  <a class="back" href="/">← Quay về trang chủ</a>
+</div>
+
+<footer>© 2025 MyMiniCloud — Static Blog served by Nginx</footer>
+</body>
+</html>

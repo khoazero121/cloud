@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitoring & Logging — MyMiniCloud Blog</title>
+  <style>
+    :root { --bg:#080f1a; --surface:#0d1b2e; --card:#112240; --border:#1e3a5f; --accent:#00b4d8; --text:#cad3e0; --muted:#6b7fa3; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    nav { background:rgba(8,15,26,.95); border-bottom:1px solid var(--border); padding:0 40px; display:flex; align-items:center; justify-content:space-between; height:58px; position:sticky; top:0; }
+    .logo { font-size:1.3rem; font-weight:700; color:#fff; } .logo span { color:var(--accent); }
+    .nav-links a { color:var(--muted); text-decoration:none; margin-left:28px; font-size:.9rem; }
+    .nav-links a:hover { color:var(--accent); }
+    .cover { background:linear-gradient(135deg,#0d2b1a,#0b4d2a); height:220px; display:flex; align-items:center; justify-content:center; font-size:6rem; }
+    .article { max-width:760px; margin:0 auto; padding:50px 24px; }
+    .tag { font-size:.75rem; background:rgba(0,180,216,.15); color:var(--accent); padding:3px 12px; border-radius:12px; }
+    h1 { font-size:2rem; color:#fff; margin:18px 0 10px; line-height:1.3; }
+    .meta { color:var(--muted); font-size:.85rem; margin-bottom:36px; }
+    h2 { color:var(--accent); font-size:1.15rem; margin:32px 0 12px; }
+    p { line-height:1.8; margin-bottom:14px; }
+    .stack { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:24px 0; }
+    .stack-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; }
+    .stack-item .icon { font-size:2rem; margin-bottom:8px; }
+    .stack-item h3 { color:#fff; font-size:.95rem; margin-bottom:6px; }
+    .stack-item p { color:var(--muted); font-size:.82rem; margin:0; }
+    code { background:var(--card); border:1px solid var(--border); padding:2px 8px; border-radius:4px; font-family:monospace; font-size:.88em; color:#90e0ef; }
+    .back { display:inline-flex; align-items:center; gap:6px; color:var(--accent); text-decoration:none; margin-top:36px; font-weight:600; }
+    footer { text-align:center; padding:30px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--border); margin-top:50px; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">☁️ My<span>Mini</span>Cloud</div>
+  <div class="nav-links"><a href="/">Home</a><a href="/blog/">Blog</a></div>
+</nav>
+<div class="cover">📊</div>
+<div class="article">
+  <span class="tag">Monitoring</span>
+  <h1>Monitoring & Logging — Giám Sát Hệ Thống Hiệu Quả</h1>
+  <p class="meta">📅 18/10/2025 · ⏱ 5 phút đọc · ✍️ MyMiniCloud Team</p>
+
+  <h2>1. Tại sao cần Monitoring?</h2>
+  <p>Trong một hệ thống phân tán như MiniCloud, việc biết điều gì đang xảy ra với mỗi service là cực kỳ quan trọng. Monitoring giúp phát hiện bottleneck, cảnh báo sự cố trước khi hệ thống ngã, và phân tích xu hướng sử dụng tài nguyên.</p>
+
+  <h2>2. Stack giám sát trong dự án</h2>
+  <div class="stack">
+    <div class="stack-item"><div class="icon">🔥</div><h3>Prometheus</h3><p>Thu thập (scrape) metrics từ các targets mỗi 15 giây. Lưu time-series data. Hỗ trợ PromQL query.</p></div>
+    <div class="stack-item"><div class="icon">📉</div><h3>Grafana</h3><p>Visualize dữ liệu từ Prometheus. Dashboard tùy chỉnh CPU, RAM, Network traffic.</p></div>
+    <div class="stack-item"><div class="icon">💻</div><h3>Node Exporter</h3><p>Agent chạy trên host, expose hardware metrics (CPU, memory, disk, network) qua HTTP.</p></div>
+    <div class="stack-item"><div class="icon">🔍</div><h3>Alert Manager</h3><p>Nhận cảnh báo từ Prometheus, gửi thông báo qua Email/Slack khi ngưỡng vượt mức.</p></div>
+  </div>
+
+  <h2>3. Cách Prometheus scrape metrics</h2>
+  <p>Trong file <code>prometheus.yml</code>, ta định nghĩa <code>scrape_configs</code> với danh sách targets. Prometheus định kỳ gửi HTTP GET đến endpoint <code>/metrics</code> của mỗi target. Node Exporter expose hơn 200 metrics về phần cứng.</p>
+
+  <h2>4. PromQL — Ngôn ngữ truy vấn</h2>
+  <p>PromQL cho phép tính toán phức tạp trên time-series. Ví dụ: <code>100 - (avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)</code> trả về % CPU đang sử dụng.</p>
+
+  <a class="back" href="/blog/">← Quay lại Blog</a>
+</div>
+<footer>© 2025 MyMiniCloud</footer>
+</body>
+</html>
