@@ -79,9 +79,9 @@ Password: minioadmin
 ### Internal DNS Server — port 1053
 ```
 Chạy CMD (không dùng PowerShell):
-docker exec internal-dns-server sh -c "echo 'include \"/etc/bind/named.conf.local\";' >> /etc/bind/named.conf"
-docker restart internal-dns-server
-docker run --rm --network cloud-net alpine nslookup web-frontend-server.cloud.local internal-dns-server
+sudo docker exec internal-dns-server sh -c "echo 'include \"/etc/bind/named.conf.local\";' >> /etc/bind/named.conf"
+sudo docker restart internal-dns-server
+sudo docker run --rm --network cloud-net alpine nslookup web-frontend-server.cloud.local internal-dns-server
 ```
 
 ### Monitoring — Prometheus port 9090

@@ -74,8 +74,9 @@ services:
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
-      KC_HOSTNAME:                 "localhost"
-      KC_HOSTNAME_STRICT:          "false"
+      KC_HOSTNAME: "54.179.159.50"
+      KC_HOSTNAME_STRICT: "false"
+      KC_PROXY: "edge"
       KC_HTTP_ENABLED:             "true"
     volumes:
       - keycloak_data:/opt/keycloak/data
