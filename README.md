@@ -146,13 +146,13 @@ Invoke-RestMethod http://localhost/api/students-db
 
 ### Extension 6 — DNS bản ghi mở rộng (chạy CMD)
 ```cmd
-docker run --rm --network cloud-net alpine nslookup application-backend-server.cloud.local internal-dns-server
-docker run --rm --network cloud-net alpine nslookup relational-database-server.cloud.local internal-dns-server
-docker run --rm --network cloud-net alpine nslookup authentication-identity-server.cloud.local internal-dns-server
-docker run --rm --network cloud-net alpine nslookup object-storage-server.cloud.local internal-dns-server
-docker run --rm --network cloud-net alpine nslookup monitoring-prometheus-server.cloud.local internal-dns-server
-docker run --rm --network cloud-net alpine nslookup monitoring-grafana-dashboard-server.cloud.local internal-dns-server
-docker run --rm --network cloud-net alpine nslookup api-gateway-proxy-server.cloud.local internal-dns-server
+sudo docker run --rm --network cloud-net alpine nslookup application-backend-server.cloud.local internal-dns-server
+sudo docker run --rm --network cloud-net alpine nslookup relational-database-server.cloud.local internal-dns-server
+sudo docker run --rm --network cloud-net alpine nslookup authentication-identity-server.cloud.local internal-dns-server
+sudo docker run --rm --network cloud-net alpine nslookup object-storage-server.cloud.local internal-dns-server
+sudo docker run --rm --network cloud-net alpine nslookup monitoring-prometheus-server.cloud.local internal-dns-server
+sudo docker run --rm --network cloud-net alpine nslookup monitoring-grafana-dashboard-server.cloud.local internal-dns-server
+sudo docker run --rm --network cloud-net alpine nslookup api-gateway-proxy-server.cloud.local internal-dns-server
 ```
 
 ### Extension 9 — Route /student/
