@@ -1,16 +1,16 @@
-# ☁️ MyMiniCloud — Hệ thống MiniCloud Mô Phỏng
+# BuiDucHuy_NguyenThienTri_NguyenAnhKhoa — MiniCloud
 
 > 9 containers · 1 Docker network · Docker Compose · Mô phỏng AWS/Azure/GCP
 
 ---
 
-## 📁 Cấu trúc thư mục
+## Cấu trúc thư mục
 
 ```
-hotenSVminiclouddemo/
+BuiDucHuy_NguyenThienTri_NguyenAnhKhoa_miniclouddemo/
 ├── docker-compose.yml
 ├── README.md
-├── web-frontend-server/          # 1. Nginx static site
+├── web-frontend-server/              # 1. Nginx static site
 │   ├── Dockerfile
 │   ├── conf.default
 │   └── html/
@@ -20,96 +20,78 @@ hotenSVminiclouddemo/
 │           ├── blog1.html
 │           ├── blog2.html
 │           └── blog3.html
-├── web-frontend-server2/         # Ext.10 Load Balancer target
-├── application-backend-server/   # 2. Flask REST API
+├── web-frontend-server2/             # Ext.10 Load Balancer Node 2
+├── application-backend-server/       # 2. Flask REST API
 │   ├── Dockerfile
 │   ├── app.py
 │   └── students.json
-├── relational-database-server/   # 3. MariaDB
-│   └── init/
-│       └── 001_init.sql
-├── authentication-identity-server/  # 4. Keycloak (no files needed)
-├── object-storage-server/        # 5. MinIO
-│   └── data/
-├── internal-dns-server/          # 6. Bind9
+├── relational-database-server/       # 3. MariaDB
+│   └── init/001_init.sql
+├── authentication-identity-server/   # 4. Keycloak
+├── object-storage-server/data/       # 5. MinIO
+├── internal-dns-server/              # 6. Bind9
 │   ├── named.conf.options
 │   ├── named.conf.local
 │   └── db.cloud.local
-├── monitoring-prometheus-server/ # 7. Prometheus
+├── monitoring-prometheus-server/     # 7. Prometheus
 │   └── prometheus.yml
-├── monitoring-grafana-dashboard-server/  # 8. Grafana (no files needed)
-└── api-gateway-proxy-server/     # 9. Nginx Reverse Proxy + LB
+├── monitoring-grafana-dashboard-server/  # 8. Grafana
+└── api-gateway-proxy-server/         # 9. Nginx Reverse Proxy + LB
     └── nginx.conf
 ```
 
 ---
+## Kiểm thử từng Server
 
-## 🚀 Khởi động hệ thống
-
-```bash
-# 1. Vào thư mục dự án
-cd hotenSVminiclouddemo
-
-# 2. Xoá container cũ (nếu cần)
-docker rm -f $(docker ps -aq)
-
-# 3. Build và khởi động tất cả
-docker compose build --no-cache
-docker compose up -d
-
-# 4. Kiểm tra trạng thái
-docker compose ps
-```
-
----
-
-## 🧪 Kiểm thử từng Server
-
-### 1️⃣ Web Frontend Server (port 8080)
-```bash
-curl -I http://localhost:8080/
-curl -I http://localhost:8080/blog/
+### Web Frontend Server — port 8080
+```powershell
+Invoke-WebRequest -Method Head -Uri http://localhost:8080/
+Invoke-WebRequest -Method Head -Uri http://localhost:8080/blog/
 # Mở trình duyệt: http://localhost:8080
 ```
 
-### 2️⃣ Application Backend Server (port 8085)
-```bash
-curl http://localhost:8085/hello
-curl http://localhost/api/hello
+### Application Backend Server — port 8085
+```powershell
+Invoke-RestMethod http://localhost:8085/hello
+Invoke-RestMethod http://localhost/api/hello
 ```
 
-### 3️⃣ Relational Database Server (port 3306)
-```bash
-docker run -it --rm --network cloud-net mysql:8 \
-  sh -lc 'mysql -h relational-database-server -uroot -proot \
-  -e "USE minicloud; SHOW TABLES; SELECT * FROM notes;"'
+### Relational Database Server — port 3306
+```powershell
+docker exec -it relational-database-server mariadb -uroot -proot -e "USE minicloud; SHOW TABLES; SELECT * FROM notes;"
 ```
 
-### 4️⃣ Authentication Identity Server — Keycloak (port 8081)
-```
-Mở trình duyệt: http://localhost:8081
-Username: admin / Password: admin
+### Authentication Identity Server — Keycloak port 8081
+```powershell
+# Kiểm tra bằng lệnh
+Invoke-WebRequest -Uri http://localhost:8081/ -UseBasicParsing
+# Mở trình duyệt: http://localhost:8081
+# Username: admin / Password: admin
 ```
 
-### 5️⃣ Object Storage Server — MinIO (port 9001)
+### Object Storage Server — MinIO port 9001
 ```
 Mở trình duyệt: http://localhost:9001
-Username: minioadmin / Password: minioadmin
+Username: minioadmin
+Password: minioadmin
 ```
 
-### 6️⃣ Internal DNS Server (port 1053)
-```bash
-dig @127.0.0.1 -p 1053 web-frontend-server.cloud.local +short
-# Kỳ vọng: 10.10.10.10
+### Internal DNS Server — port 1053
+```
+Chạy CMD (không dùng PowerShell):
+docker exec internal-dns-server sh -c "echo 'include \"/etc/bind/named.conf.local\";' >> /etc/bind/named.conf"
+docker restart internal-dns-server
+docker run --rm --network cloud-net alpine nslookup web-frontend-server.cloud.local internal-dns-server
 ```
 
-### 7️⃣ Monitoring — Prometheus (port 9090)
+### Monitoring — Prometheus port 9090
 ```
 Mở trình duyệt: http://localhost:9090
-Vào: Status → Targets → xem monitoring-node-exporter-server:9100 UP
+Vào: Status → Targets
+Kiểm tra: monitoring-node-exporter-server:9100 → UP
 ```
 
-### 8️⃣ Monitoring — Grafana (port 3000)
+### Monitoring — Grafana port 3000
 ```
 Mở trình duyệt: http://localhost:3000
 Username: admin / Password: admin
@@ -117,82 +99,78 @@ Add datasource → Prometheus → URL: http://monitoring-prometheus-server:9090
 Import dashboard ID: 1860 (Node Exporter Full)
 ```
 
-### 9️⃣ API Gateway / Reverse Proxy (port 80)
-```bash
-curl -I http://localhost/
-curl -s  http://localhost/api/hello
-curl -I  http://localhost/auth/
+### API Gateway / Reverse Proxy — port 80
+```powershell
+Invoke-WebRequest -Method Head -Uri http://localhost/
+Invoke-RestMethod http://localhost/api/hello
+# Keycloak trực tiếp:
+Invoke-WebRequest -Uri http://localhost:8081/ -UseBasicParsing
 ```
 
-### 🔟 Ping kiểm tra mạng nội bộ
-```bash
-docker exec -it api-gateway-proxy-server sh -c "
-  ping -c 3 web-frontend-server &&
-  ping -c 3 application-backend-server &&
-  ping -c 3 relational-database-server &&
-  ping -c 3 authentication-identity-server &&
-  ping -c 3 object-storage-server &&
-  ping -c 3 internal-dns-server &&
-  ping -c 3 monitoring-prometheus-server &&
-  ping -c 3 monitoring-grafana-dashboard-server
-"
+### Ping kiểm tra mạng nội bộ
+```powershell
+# Cài ping rồi test tất cả server trong 1 lệnh
+docker exec -it api-gateway-proxy-server sh -c "apt-get update -qq && apt-get install -y iputils-ping -qq && ping -c 3 web-frontend-server && ping -c 3 application-backend-server && ping -c 3 relational-database-server && ping -c 3 authentication-identity-server && ping -c 3 object-storage-server && ping -c 3 internal-dns-server && ping -c 3 monitoring-prometheus-server && ping -c 3 monitoring-grafana-dashboard-server"
 ```
 
 ---
 
-## 🔧 Phần Mở Rộng (Extension)
+## Phần Mở Rộng (Extension)
 
 | # | Server | Yêu cầu | Kiểm thử |
 |---|--------|---------|---------|
 | 1 | Web | Blog 3 bài HTML | http://localhost:8080/blog/ |
 | 2 | App | API /student JSON | http://localhost/api/student |
-| 3 | DB | CSDL studentdb + bảng students | docker exec db query |
-| 4 | Keycloak | Realm + client + user | http://localhost:8081 |
+| 3 | DB | CSDL studentdb + bảng students | PowerShell bên dưới |
+| 4 | Keycloak | Realm + client + 2 user | http://localhost:8081 |
 | 5 | MinIO | Upload avatar + PDF | http://localhost:9001 |
-| 6 | DNS | Thêm bản ghi + test dig | dig @127.0.0.1 -p 1053 |
+| 6 | DNS | Thêm bản ghi + test | CMD bên dưới |
 | 7 | Prometheus | Scrape target web + app | http://localhost:9090/targets |
 | 8 | Grafana | Dashboard 3 biểu đồ | http://localhost:3000 |
-| 9 | Proxy | Route /student/ → backend | curl http://localhost/student/ |
-| 10 | Load Balancer | Round Robin web1 + web2 | curl http://localhost/ (nhiều lần) |
+| 9 | Proxy | Route /student/ → backend | PowerShell bên dưới |
+| 10 | Load Balancer | Round Robin web1 + web2 | PowerShell bên dưới |
 
 ### Extension 2 — API /student
-```bash
-curl http://localhost/api/student
-curl http://localhost:8085/student
+```powershell
+Invoke-RestMethod http://localhost/api/student
+Invoke-RestMethod http://localhost:8085/student
 ```
 
 ### Extension 3 — DB studentdb
-```bash
-docker run -it --rm --network cloud-net mysql:8 \
-  sh -lc 'mysql -h relational-database-server -uroot -proot \
-  -e "USE studentdb; SELECT * FROM students;"'
-```
-Hoặc qua Flask:
-```bash
-curl http://localhost/api/students-db
+```powershell
+docker exec -it relational-database-server mariadb -uroot -proot -e "USE studentdb; SELECT * FROM students;"
+
+# Hoặc qua Flask API:
+Invoke-RestMethod http://localhost/api/students-db
 ```
 
-### Extension 6 — DNS bản ghi mở rộng
-```bash
-dig @127.0.0.1 -p 1053 app-backend.cloud.local +short
-dig @127.0.0.1 -p 1053 minio.cloud.local +short
-dig @127.0.0.1 -p 1053 keycloak.cloud.local +short
+### Extension 6 — DNS bản ghi mở rộng (chạy CMD)
+```cmd
+docker run --rm --network cloud-net alpine nslookup application-backend-server.cloud.local internal-dns-server
+docker run --rm --network cloud-net alpine nslookup relational-database-server.cloud.local internal-dns-server
+docker run --rm --network cloud-net alpine nslookup authentication-identity-server.cloud.local internal-dns-server
+docker run --rm --network cloud-net alpine nslookup object-storage-server.cloud.local internal-dns-server
+docker run --rm --network cloud-net alpine nslookup monitoring-prometheus-server.cloud.local internal-dns-server
+docker run --rm --network cloud-net alpine nslookup monitoring-grafana-dashboard-server.cloud.local internal-dns-server
+docker run --rm --network cloud-net alpine nslookup api-gateway-proxy-server.cloud.local internal-dns-server
 ```
 
 ### Extension 9 — Route /student/
-```bash
-curl http://localhost/student/
+```powershell
+Invoke-RestMethod http://localhost/student/
 ```
 
 ### Extension 10 — Load Balancer Round Robin
-```bash
-# Chạy nhiều lần, sẽ thấy luân phiên giữa Server 1 và Server 2
-for i in $(seq 1 6); do curl -s http://localhost/ | grep -o 'Node 2\|MiniCloud — Home' ; done
+```powershell
+1..6 | ForEach-Object {
+    $r = Invoke-WebRequest http://localhost/
+    if ($r.Content -match "Node 2") { "Request $_ → Server 2" } else { "Request $_ → Server 1" }
+}
 ```
 
 ---
 
-## 🌐 Port Map
+## Port Map
 
 | Port | Service |
 |------|---------|
@@ -211,24 +189,38 @@ for i in $(seq 1 6); do curl -s http://localhost/ | grep -o 'Node 2\|MiniCloud �
 
 ---
 
-## 📦 Push lên Docker Hub
+## Push lên Docker Hub (PowerShell)
 
-```bash
+```powershell
 docker login
-docker tag hotensv/web:dev  <your_dockerhub>/myminicloud-web:latest
-docker push <your_dockerhub>/myminicloud-web:latest
 
-docker tag hotensv/app:dev  <your_dockerhub>/myminicloud-app:latest
-docker push <your_dockerhub>/myminicloud-app:latest
+docker tag buiduchuy_nguyenthientri_nguyenanhkhoa_miniclouddemo/web:dev genzi2006/myminicloud-web:latest
+docker push genzi2006/myminicloud-web:latest
+
+docker tag buiduchuy_nguyenthientri_nguyenanhkhoa_miniclouddemo/web2:dev genzi2006/myminicloud-web2:latest
+docker push genzi2006/myminicloud-web2:latest
+
+docker tag buiduchuy_nguyenthientri_nguyenanhkhoa_miniclouddemo/app:dev genzi2006/myminicloud-app:latest
+docker push genzi2006/myminicloud-app:latest
 ```
+
+**Link Docker Hub:**
+- https://hub.docker.com/r/genzi2006/myminicloud-web
+- https://hub.docker.com/r/genzi2006/myminicloud-web2
+- https://hub.docker.com/r/genzi2006/myminicloud-app
+
+---
 
 ## ☁️ Deploy lên AWS EC2
 
-```bash
-# Trên EC2 Ubuntu
-sudo apt update && sudo apt install -y docker.io docker-compose-plugin
-sudo usermod -aG docker ubuntu
-# Clone/upload project rồi:
-docker compose up -d
-# Truy cập qua: http://<EC2_PUBLIC_IP>:8080
+```powershell
+# SSH vào EC2 từ PowerShell
+ssh -i "key.pem" ubuntu@<EC2_PUBLIC_IP>
+
+# Trên EC2 chạy:
+# sudo apt update && sudo apt install -y docker.io docker-compose-plugin
+# sudo usermod -aG docker ubuntu
+# docker compose up -d
+
+# Truy cập: http://<EC2_PUBLIC_IP>:8080
 ```

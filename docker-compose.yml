@@ -11,46 +11,47 @@ volumes:
 
 services:
 
-  # 1. Web Frontend Server (Nginx static)
-  #    Port: 8080  |  Image: hotensv/web:dev
   web-frontend-server:
     build: ./web-frontend-server
-    image: hotensv/web:dev
+    image: buiduchuy_nguyenthientri_nguyenanhkhoa_miniclouddemo/web:dev
     container_name: web-frontend-server
     networks: [cloud-net]
     ports: ["8080:80"]
     restart: unless-stopped
 
-  # Extension 10: Web Frontend Server 2 (Load Balancer target)
-  #    Port: 8082  |  Image: hotensv/web2:dev
   web-frontend-server2:
     build: ./web-frontend-server2
-    image: hotensv/web2:dev
+    image: buiduchuy_nguyenthientri_nguyenanhkhoa_miniclouddemo/web2:dev
     container_name: web-frontend-server2
     networks: [cloud-net]
     ports: ["8082:80"]
     restart: unless-stopped
 
-  # 2. Application Backend Server (Flask API)
-  #    Port: 8085 (→ internal 8081)  |  Image: hotensv/app:dev
   application-backend-server:
     build: ./application-backend-server
-    image: hotensv/app:dev
+    image: buiduchuy_nguyenthientri_nguyenanhkhoa_miniclouddemo/app:dev
     container_name: application-backend-server
     networks: [cloud-net]
     ports: ["8085:8081"]
     environment:
-      OIDC_ISSUER:   "http://authentication-identity-server:8080/realms/master"
-      OIDC_AUDIENCE: "myapp"
-      DB_HOST:       "relational-database-server"
-      DB_USER:       "root"
-      DB_PASS:       "root"
+      OIDC_ISSUER:       "http://authentication-identity-server:8080/realms/master"
+      OIDC_AUDIENCE:     "myapp"
+      DB_HOST:           "relational-database-server"
+      DB_USER:           "root"
+      DB_PASS:           "root"
+      DNS_HOST:          "internal-dns-server"
+      DNS_PORT:          "53"
+      MINIO_ENDPOINT:    "object-storage-server:9000"
+      MINIO_ACCESS_KEY:  "minioadmin"
+      MINIO_SECRET_KEY:  "minioadmin"
+    volumes:
+      - ./application-backend-server/students.json:/app/students.json
     restart: unless-stopped
     depends_on:
       - relational-database-server
+      - internal-dns-server
+      - object-storage-server
 
-  # 3. Relational Database Server (MariaDB 11)
-  #    Port: 3306
   relational-database-server:
     image: mariadb:11
     container_name: relational-database-server
@@ -64,8 +65,6 @@ services:
       - db_data:/var/lib/mysql
     restart: unless-stopped
 
-  # 4. Authentication Identity Server (Keycloak)
-  #    Port: 8081
   authentication-identity-server:
     image: quay.io/keycloak/keycloak:latest
     container_name: authentication-identity-server
@@ -82,8 +81,6 @@ services:
       - keycloak_data:/opt/keycloak/data
     restart: unless-stopped
 
-  # 5. Object Storage Server (MinIO)
-  #    Port: 9000 (API) / 9001 (Console)
   object-storage-server:
     image: minio/minio
     container_name: object-storage-server
@@ -99,8 +96,6 @@ services:
       - ./object-storage-server/data:/data
     restart: unless-stopped
 
-  # 6. Internal DNS Server (Bind9)
-  #    Port: 1053/udp
   internal-dns-server:
     image: internetsystemsconsortium/bind9:9.18
     container_name: internal-dns-server
@@ -112,8 +107,6 @@ services:
       - ./internal-dns-server/db.cloud.local:/etc/bind/db.cloud.local:ro
     restart: unless-stopped
 
-  # 7a. Monitoring — Node Exporter
-  #     Port: 9100
   monitoring-node-exporter-server:
     image: prom/node-exporter:latest
     container_name: monitoring-node-exporter-server
@@ -121,8 +114,6 @@ services:
     ports: ["9100:9100"]
     restart: unless-stopped
 
-  # 7b. Monitoring — Prometheus
-  #     Port: 9090
   monitoring-prometheus-server:
     image: prom/prometheus:latest
     container_name: monitoring-prometheus-server
@@ -133,8 +124,6 @@ services:
       - prometheus_data:/prometheus
     restart: unless-stopped
 
-  # 8. Monitoring — Grafana Dashboard
-  #    Port: 3000
   monitoring-grafana-dashboard-server:
     image: grafana/grafana:latest
     container_name: monitoring-grafana-dashboard-server
@@ -147,9 +136,6 @@ services:
       - grafana_data:/var/lib/grafana
     restart: unless-stopped
 
-  # 9. API Gateway / Reverse Proxy (Nginx)
-  #    Port: 80  |  Routes: /, /api/, /auth/, /student/
-  #    Extension 10: Load balances / across web1 + web2
   api-gateway-proxy-server:
     image: nginx:stable
     container_name: api-gateway-proxy-server
